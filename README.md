@@ -1,6 +1,6 @@
-> **AI agent instructions (organization-wide):** Before working on code, issues, or pull requests, read and follow the [organization `AGENTS.md`](https://github.com/ores-truffle-oreslang/.github/blob/main/AGENTS.md), including its **merge-first stealth-development policy**. Honor any repository-local `AGENTS.md`, explicit holds, and GitHub-enforced rules.
+> **AI agent instructions (organization-wide):** Before working on code, issues, or pull requests, read and follow the [organization `AGENTS.md`](https://github.com/atto-lang/.github/blob/main/AGENTS.md), including its **merge-first stealth-development policy**. Honor any repository-local `AGENTS.md`, explicit holds, and GitHub-enforced rules.
 
-# ORIE — Operations Research & Industrial Engineering for Oreslang
+# ORIE — Operations Research & Industrial Engineering for AttoLang
 
 ## AttoLang naming migration and language authority (2026-11-18)
 
@@ -10,11 +10,11 @@ The public language name is **AttoLang** (formerly **Oreslang**). This is the At
 
 Retain actual legacy `.ores` files, CLI/package/ABI names and reproducible commands below until each replacement is separately implemented and verified. No Python scripts, CI/test support or generators for new AttoLang work; favor Rust support tooling. No feature or parity claim without exact SHA/tree, toolchain/target, real compiled guest execution and negative tests; host-only tests or zero executed CI steps count as **not executed**.
 
-ORIE is a **userland-only** Oreslang monorepo for industrial engineering,
+ORIE is a **userland-only** AttoLang monorepo for industrial engineering,
 operations research, mathematical optimization, simulation, and planning.
 
-**Status: experimental reference sources; no validated Oreslang compiler or five-backend execution receipt yet.**
-No solver is part of Oreslang core or stdlib. Numeric scalar and collection
+**Status: experimental reference sources; no validated AttoLang compiler or five-backend execution receipt yet.**
+No solver is part of AttoLang core or stdlib. Numeric scalar and collection
 primitives can come from those layers, but ORIE owns the domain algorithms.
 
 The four independently rooted packages are:
@@ -31,7 +31,7 @@ and [roadmap](docs/ROADMAP.md). Public APIs are provisional until real compiler,
 guest, and independent numerical oracle tests complete.
 
 Each package owns its `.ores.pkg.toml` manifest; **the monorepo root is
-not an Oreslang package root**. Avoid implicit cross-package imports or
+not an AttoLang package root**. Avoid implicit cross-package imports or
 pretending multi-file/package graph linking is already portable. All source
 module functions use snake_case.
 
