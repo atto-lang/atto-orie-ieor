@@ -34,13 +34,13 @@ define module precedence as
       let int chosen = -1;
       for (let i = 0; i < n; i++) {
         if chosen == -1 && processed.get(i) == 0 && indegree.get(i) == 0; then
-          chosen = i;
+          set chosen <- i;
         fi
       }
       if chosen == -1; then return Err("precedence: directed cycle"); fi
       processed.set(chosen, 1);
       val int completed_at = earliest.get(chosen) + durations.get(chosen);
-      if completed_at > makespan; then makespan = completed_at; fi
+      if completed_at > makespan; then set makespan <- completed_at; fi
       for (let e = 0; e < edges_from.size; e++) {
         if edges_from.get(e) == chosen; then
           val int v = edges_to.get(e);
