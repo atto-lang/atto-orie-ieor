@@ -32,7 +32,7 @@ define module csr_matrix as
       fi
       let int sum = 0;
       for (let k = begin; k < finish; k++) {
-        sum = sum + values.get(k) * x.get(columns.get(k));
+        set sum <- sum + values.get(k) * x.get(columns.get(k));
       }
       out.add(sum);
     }

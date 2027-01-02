@@ -14,8 +14,8 @@ define module window_stats as
       if value < -10000 || value > 10000; then
         return Err("window: sample out of range");
       fi
-      sum = sum + value;
-      if i >= width; then sum = sum - samples.get(i - width); fi
+      set sum <- sum + value;
+      if i >= width; then set sum <- sum - samples.get(i - width); fi
       if i + 1 >= width; then out.add(sum); fi
     }
     return Ok(out);

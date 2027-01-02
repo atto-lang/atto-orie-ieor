@@ -18,7 +18,7 @@ define module dense_matrix as
       if !in_range(a) || !in_range(b); then
         return Err("dot: element outside bounded integer domain");
       fi
-      total = total + a * b;
+      set total <- total + a * b;
     }
     return Ok(total);
   }
@@ -44,7 +44,7 @@ define module dense_matrix as
       for (let col = 0; col < cols; col++) {
         let int sum = 0;
         for (let k = 0; k < inner; k++) {
-          sum = sum + a.get(row * inner + k) * b.get(k * cols + col);
+          set sum <- sum + a.get(row * inner + k) * b.get(k * cols + col);
         }
         out.add(sum);
       }

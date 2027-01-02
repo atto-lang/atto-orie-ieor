@@ -13,14 +13,14 @@ define module event_calendar as
       if t < previous || t < 0 || t > 1000000; then
         return Err("calendar: input not sorted or bounded");
       fi
-      previous = t;
+      set previous <- t;
     }
     let mut Array<int> result = new Array<int>();
     let bool inserted = false;
     for (const t of timestamps) {
       if !inserted && timestamp < t; then
         result.add(timestamp);
-        inserted = true;
+        set inserted <- true;
       fi
       result.add(t);
     }
@@ -39,8 +39,8 @@ define module event_calendar as
       if t < previous || t < 0 || t > 1000000; then
         return Err("calendar: input not sorted or bounded");
       fi
-      if t <= now; then count = count + 1; fi
-      previous = t;
+      if t <= now; then set count <- count + 1; fi
+      set previous <- t;
     }
     return Ok(count);
   }
